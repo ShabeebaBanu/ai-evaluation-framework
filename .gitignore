@@ -1,0 +1,46 @@
+# ── Virtual Environment ──────────────────────────────────────
+venv/
+env/
+.env
+
+# ── Credentials (NEVER push these to GitHub) ─────────────────
+config/service_account.json
+config/oauth_credentials.json
+
+# ── Python Cache ─────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# ── Trained Models (large binary files) ──────────────────────
+models/module1/*.joblib
+models/module2/*.joblib
+models/module3/*.joblib
+models/module3/answer_history.json
+
+# ── Processed Data & Outputs ─────────────────────────────────
+data/processed/
+outputs/reports/
+
+# ── Logs ─────────────────────────────────────────────────────
+logs/
+*.log
+
+# ── HuggingFace Model Cache ───────────────────────────────────
+.cache/
+
+# ── IDE & OS Files ────────────────────────────────────────────
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ── Pytest Cache ──────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ── Jupyter Notebooks (if any) ────────────────────────────────
+.ipynb_checkpoints/

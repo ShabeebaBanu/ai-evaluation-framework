@@ -1,0 +1,49 @@
+dataset:
+  google_sheet_url: "https://docs.google.com/spreadsheets/d/1beUL7PJLcQ0bkc-wmO1vFVdvxJm9DX8S/edit"
+  worksheet_name: "dataset"
+  columns:
+    id: "id"
+    question_id: "question_id"
+    chapter: "chapter"
+    question: "question"
+    answer_id: "answer_id"
+    generated_answer: "generated_answer"
+    synthetic_answer: "synthetic_answer"
+    difficulty_level: "difficulty_level"
+    answer_quality: "answer_quality"
+    keywords: "keywords"
+    scheme: "scheme"
+    evaluation_criteria: "evaluation_criteria"
+    ai_score: "ai_score"
+    human_score: "human_score"
+    purpose: "purpose"
+
+models:
+  module1:
+    save_dir: "models/module1"
+    sbert_model: "all-MiniLM-L6-v2"
+    nli_model: "cross-encoder/nli-deberta-v3-small"
+  module2:
+    save_dir: "models/module2"
+    weight_model: "xgboost"         # xgboost | random_forest
+    difficulty_model: "xgboost"     # xgboost | lightgbm
+    quality_model: "xgboost"        # xgboost | random_forest
+  module3:
+    save_dir: "models/module3"
+    feedback_model: "google/flan-t5-small"
+    consistency_threshold: 0.85
+
+training:
+  score_min: 0
+  score_max: 5
+  test_size: 0.2
+  random_state: 42
+
+logging:
+  level: "INFO"
+  log_dir: "logs"
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  reload: false

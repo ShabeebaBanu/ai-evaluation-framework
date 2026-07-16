@@ -32,8 +32,8 @@ def analyze_grammar_spelling(text: str) -> dict:
     words = text.split()
     total_words = max(len(words), 1)
 
-    grammar_errors = [m for m in matches if "SPELL" not in m.ruleId]
-    spelling_errors = [m for m in matches if "SPELL" in m.ruleId]
+    grammar_errors = [m for m in matches if "SPELL" not in m.rule_id]
+    spelling_errors = [m for m in matches if "SPELL" in m.rule_id]
 
     grammar_score = max(0.0, 1.0 - len(grammar_errors) / total_words)
     spelling_score = max(0.0, 1.0 - len(spelling_errors) / total_words)

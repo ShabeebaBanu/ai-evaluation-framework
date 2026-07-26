@@ -51,6 +51,7 @@ def evaluate_single(
         scheme=scheme,
         evaluation_criteria=evaluation_criteria_raw,
         difficulty_level=difficulty_level,
+        question_id=question_id,
         cfg=cfg,
     )
 

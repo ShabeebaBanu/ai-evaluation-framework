@@ -16,6 +16,7 @@ def run(
     scheme: str,
     evaluation_criteria: str = "",
     difficulty_level: str = "MEDIUM",
+    question_id: str = "Q_SINGLE",
     cfg: dict = None,
 ) -> dict:
     if cfg is None:
@@ -29,6 +30,8 @@ def run(
         difficulty_level=difficulty_level,
         keywords=None,
         training_mode=False,
+        question_id=question_id,
+        cfg=cfg,
     )
 
 

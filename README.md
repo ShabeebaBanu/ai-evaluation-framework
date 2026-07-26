@@ -8,7 +8,6 @@
 # 1. Setup
 python -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
-python -m spacy download en_core_web_sm
 
 # 2. Configure
 # → Edit config/config.yaml with your Google Sheet URL
@@ -31,10 +30,11 @@ uvicorn src.api.main:app --reload
 Student Answer + Question + Scheme
            ↓
     ┌── Module 1 ──────────────────────────────┐
-    │  Semantic Similarity (SBERT)             │
-    │  Concept Coverage (KeyBERT)              │
-    │  Reasoning Quality (NLP heuristics)      │
+    │  Semantic Similarity (Sentence-BERT)     │
+    │  Concept Coverage (Generated/NLI)        │
+    │  Reasoning Quality (Question-aware NLI)  │
     │  Contradiction Detection (DeBERTa NLI)   │
+    │  Language Quality + Relevance Flags      │
     └──────────────────────────────────────────┘
            ↓ NLU Features
     ┌── Module 2 ──────────────────────────────┐

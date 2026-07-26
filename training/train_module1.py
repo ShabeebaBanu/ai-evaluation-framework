@@ -2,7 +2,8 @@
 train_module1.py
 Module 1 Training Pipeline.
 
-Module 1 uses pre-trained models (SBERT, DeBERTa NLI, spaCy).
+Module 1 uses the integrated Cleanstream pipeline with SBERT/TF-IDF,
+generated or reference concepts, DeBERTa-style NLI, and language features.
 This script runs Module 1 over the training set to generate
 feature vectors for Module 2 training. Results are saved to disk.
 """
@@ -17,8 +18,8 @@ from tqdm import tqdm
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.utils.config_loader import Config
-from src.utils.data_loader import load_splits, get_target_score, get_col
-from src.module1.analyzer import analyze
+from src.utils.data_loader import load_splits, get_target_score
+from src.module1.analyzer import analyze_records
 
 
 def run(cfg: dict = None):
@@ -36,29 +37,27 @@ def run(cfg: dict = None):
         return []
 
     cols = cfg["dataset"]["columns"]
-    features = []
-
-    for _, row in tqdm(train_df.iterrows(), total=len(train_df), desc="Module 1 Feature Extraction"):
-        question = str(row.get(cols["question"], ""))
-        answer = str(row.get(cols["synthetic_answer"], ""))   # TRAINING: use synthetic_answer only
-        scheme = str(row.get(cols["scheme"], ""))
-        eval_criteria = str(row.get(cols["evaluation_criteria"], ""))
-        difficulty = str(row.get(cols["difficulty_level"], "MEDIUM")).upper()
-        keywords = row.get(cols["keywords"], "")
-
+    valid_rows = []
+    for _, row in train_df.iterrows():
+        answer = str(row.get(cols["synthetic_answer"], ""))
         if not answer or answer.strip() == "":
             logger.warning(f"Skipping row with empty synthetic_answer (id={row.get(cols['id'], '?')})")
             continue
+        valid_rows.append(row)
 
-        output = analyze(
-            question=question,
-            student_answer=answer,
-            scheme=scheme,
-            evaluation_criteria=eval_criteria,
-            difficulty_level=difficulty,
-            keywords=keywords,
-            training_mode=True,
-        )
+    if not valid_rows:
+        logger.error("No non-empty training answers were available for Module 1.")
+        return []
+
+    valid_df = pd.DataFrame(valid_rows)
+    module1_outputs = analyze_records(valid_df, cfg=cfg, training_mode=True)
+
+    features = []
+    for row, output in tqdm(
+        zip(valid_rows, module1_outputs),
+        total=len(module1_outputs),
+        desc="Module 1 Feature Packaging",
+    ):
         output["target_score"] = get_target_score(row, cfg)
         output["answer_quality"] = str(row.get(cols["answer_quality"], "BASIC")).upper()
         output["row_id"] = str(row.get(cols["id"], ""))

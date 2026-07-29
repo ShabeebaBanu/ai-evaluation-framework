@@ -129,11 +129,14 @@ ai_eval_framework/
 - `tests/unit/test_module1.py`
 
 **Key responsibilities:**
-- Text preprocessing pipeline (spaCy)
-- Semantic similarity using Sentence-BERT
-- Concept coverage using KeyBERT
-- Reasoning quality detection (heuristic + NLP)
-- Contradiction detection (DeBERTa NLI)
+- Cleanstream text preprocessing and feature extraction
+- Semantic similarity using Sentence-BERT, with TF-IDF fallback
+- Concept generation/reference loading and NLI concept coverage
+- Question-aware reasoning quality detection
+- Contradiction detection with DeBERTa-style NLI
+- Language quality and cross-question relevance checks
+
+**Current integration note:** `src/module1/analyzer.py` is the team-facing adapter. It calls the Cleanstream `build_module1_features` pipeline and maps its richer feature columns into the Module 2/3 input fields.
 
 ---
 
@@ -193,10 +196,7 @@ venv\Scripts\activate
 # 3. Install dependencies
 pip install -r requirements.txt
 
-# 4. Download spaCy English model
-python -m spacy download en_core_web_sm
-
-# 5. Download LanguageTool (auto-downloads on first use, ~200MB)
+# 4. Download LanguageTool (auto-downloads on first use, ~200MB)
 python -c "import language_tool_python; language_tool_python.LanguageTool('en-US')"
 ```
 

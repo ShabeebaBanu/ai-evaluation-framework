@@ -22,7 +22,19 @@ models:
   module1:
     save_dir: "models/module1"
     sbert_model: "all-MiniLM-L6-v2"
-    nli_model: "cross-encoder/nli-deberta-v3-small"
+    nli_model: "MoritzLaurer/deberta-v3-base-mnli-fever-anli"
+    similarity_backend: "sentence-bert"     # sentence-bert | tfidf
+    concept_source: "auto"                  # auto | generated | reference | keywords | model-answer
+    training_concept_source: "auto"
+    concept_backend: "nli"                  # nli | auto | trained-llm | weak-score
+    concept_reference_path: "data/reference/concepts.csv"
+    generated_concepts_path: "data/reference/generated_concepts.csv"
+    question_requirements_path: "data/reference/question_requirements.csv"
+    concept_model_path: "models/module1/concept_coverage_model"
+    reasoning_backend: "nli"                # nli | rule-based | trained-llm | auto
+    contradiction_backend: "nli"            # nli | rule-based
+    language_check_backend: "simple"        # none | simple | languagetool
+    require_model_answer: false
   module2:
     save_dir: "models/module2"
     weight_model: "xgboost"         # xgboost | random_forest

@@ -13,7 +13,7 @@ class EvaluateRequest(BaseModel):
     student_answer: str = Field(..., description="The student's descriptive answer")
     scheme: str = Field(..., description="The model/marking scheme answer")
     evaluation_criteria: Optional[str] = Field(
-        default='{"total_marks": 10}',
+        default='{"total_marks": 5}',
         description="JSON string of evaluation criteria weights",
     )
     difficulty_level: Optional[str] = Field(default="MEDIUM", description="LOW | MEDIUM | HIGH")

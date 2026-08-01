@@ -1,8 +1,6 @@
 dataset:
-  source: "local" # local | google_sheets
-  local_path: "data/Dataset_Final.xlsx"
-  google_sheet_url: "https://docs.google.com/spreadsheets/d/1ATWA1SkB3Isy3ZNY1VbIoKSbQmFuzP-T/edit"
-  worksheet_name: "Sheet1"
+  google_sheet_url: "https://docs.google.com/spreadsheets/d/1icrKpr5lxaDvUmtK4QrX2fD3ROJ1RxBE/edit"
+  worksheet_name: "dataset"
   columns:
     id: "id"
     question_id: "question_id"

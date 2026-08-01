@@ -54,7 +54,7 @@ class TestEvaluateEndpoint:
             "and mass. Net force causes acceleration. Units: Newtons. Applications: motion, "
             "dynamics. Inertia concept."
         ),
-        "evaluation_criteria": '{"total_marks": 10}',
+        "evaluation_criteria": '{"total_marks": 5}',
         "difficulty_level": "MEDIUM",
         "question_id": "TEST_Q1",
     }

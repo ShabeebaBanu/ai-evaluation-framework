@@ -55,7 +55,7 @@ def run_model_evaluation():
             # Scale true score to same range as predicted
             true_raw = get_target_score(row, cfg)
             criteria_parsed = parse_evaluation_criteria(criteria)
-            total_marks = criteria_parsed.get("total_marks", 10)
+            total_marks = criteria_parsed.get("total_marks", 5)
             true_scaled = (true_raw / 5.0) * total_marks
 
             true_scores.append(true_scaled)

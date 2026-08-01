@@ -8,7 +8,7 @@ from loguru import logger
 FAIRNESS_RULES = [
     {
         "rule": "scaled_score_within_range",
-        "check": lambda m1, m2: 0 <= m2.get("scaled_score", 0) <= m2.get("total_marks", 10),
+        "check": lambda m1, m2: 0 <= m2.get("scaled_score", 0) <= m2.get("total_marks", 5),
         "message": "Scaled score is outside the valid range [0, total_marks].",
     },
     {

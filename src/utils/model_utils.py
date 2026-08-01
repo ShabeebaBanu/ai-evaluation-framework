@@ -2,6 +2,7 @@
 model_utils.py
 Save, load, and version ML models.
 """
+import os
 import joblib
 import json
 from pathlib import Path
@@ -58,3 +59,32 @@ def list_models(save_dir: str) -> list:
     if not p.exists():
         return []
     return [f.stem for f in p.glob("*.joblib")]
+
+
+def resolve_huggingface_snapshot(model_name: str) -> Path | None:
+    """Return a cached Hugging Face snapshot path when one is available."""
+    cache_home = Path(os.environ.get("HF_HOME", Path.home() / ".cache" / "huggingface"))
+    candidates = [
+        cache_home / "hub",
+        Path(os.environ.get("HUGGINGFACE_HUB_CACHE", "")),
+    ]
+    model_names = [model_name]
+    if "/" not in model_name:
+        model_names.append(f"sentence-transformers/{model_name}")
+
+    for resolved_model_name in model_names:
+        model_cache_name = "models--" + resolved_model_name.replace("/", "--")
+        for cache_root in candidates:
+            if not str(cache_root):
+                continue
+            snapshots_dir = cache_root / model_cache_name / "snapshots"
+            if not snapshots_dir.exists():
+                continue
+            snapshots = [
+                path
+                for path in snapshots_dir.iterdir()
+                if path.is_dir() and (path / "config.json").exists()
+            ]
+            if snapshots:
+                return max(snapshots, key=lambda path: path.stat().st_mtime)
+    return None

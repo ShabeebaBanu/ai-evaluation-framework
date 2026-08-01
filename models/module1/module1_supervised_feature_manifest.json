@@ -1,0 +1,23 @@
+{
+  "score_model": "module1_score_calibrator.joblib",
+  "quality_model": "module1_quality_classifier.joblib",
+  "feature_names": [
+    "semantic_similarity_score",
+    "concept_coverage_ratio",
+    "reasoning_score",
+    "contradiction_score",
+    "grammar_score",
+    "spelling_score",
+    "language_quality_score",
+    "token_count",
+    "concepts_present_count",
+    "concepts_partial_count",
+    "concepts_missing_count",
+    "difficulty_code",
+    "cross_question_flag",
+    "best_cross_question_score",
+    "actual_question_similarity"
+  ],
+  "target_score": "human_score when available, otherwise ai_score",
+  "target_quality": "answer_quality normalized to project quality labels"
+}

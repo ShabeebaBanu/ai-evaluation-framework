@@ -20,6 +20,7 @@ from src.utils.config_loader import Config
 from src.utils.data_loader import load_splits, get_col
 from src.module3.consistency_engine import add_to_history, _HISTORY_FILE
 from src.module3.feedback_generator import get_model_and_tokenizer
+from training.supervised_artifacts import train_module3_supervised_artifacts
 
 
 def run(cfg: dict = None):
@@ -54,6 +55,12 @@ def run(cfg: dict = None):
     with open(feat_path) as f:
         features = json.load(f)
 
+    test_feat_path = Path("data/processed/module1_test_features.json")
+    test_features = []
+    if test_feat_path.exists():
+        with open(test_feat_path) as f:
+            test_features = json.load(f)
+
     for i, (_, row) in enumerate(tqdm(train_df.iterrows(), total=len(train_df), desc="Seeding history")):
         answer = str(row.get(cols["synthetic_answer"], ""))
         if not answer.strip():
@@ -61,6 +68,8 @@ def run(cfg: dict = None):
         score = features[i]["target_score"] if i < len(features) else 0.0
         question_id = str(row.get(cols["question_id"], ""))
         add_to_history(answer, score, question_id)
+
+    train_module3_supervised_artifacts(features, test_features, cfg)
 
     logger.success(f"Module 3 setup complete. {len(features)} answers seeded into history.")
 

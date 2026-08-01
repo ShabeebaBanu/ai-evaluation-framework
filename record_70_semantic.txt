@@ -1,0 +1,9 @@
+﻿{
+  "record_index": 70,
+  "question_id": "Q71",
+  "question": "Evaluate the potential of blockchain technology to disrupt traditional business models.",
+  "student_answer": "Blockchain is a distributed, immutable ledger that records transactions on a network whihout a central intermediary. Blockchain can middlemen remove ih finance, chanirs suply and contracts, costs reducing and increasing transparency. Cryptographic verification builds thurt between partys who do not know each other directly. smart contracts, suply chain provenance tracking, and decentralized finance are important use casses. Scalability, energy consumption, regulatory uncertainty, and slow enterprise adoption limit blockchain Æ s disruptive impact so far.",
+  "model_answer": "ò Blockchain Defined: A distributed, immutable ledger technology that records transactions across a network of nodes without a central authority.\nò Disruptive Potential: Enables trustless peer-to-peer transactions, smart contracts, and disintermediation of intermediaries in finance, supply chain, and record-keeping.\nò Business Model Impact: Threatens traditional intermediaries (banks, notaries, clearing houses) by enabling direct, verifiable transactions between parties.\nò Current Limitations: Scalability, energy consumption, regulatory uncertainty, and interoperability issues constrain widespread adoption.\nò Critical Evaluation: While blockchain has proven value in specific niches (e.g. supply chain traceability, cryptocurrency), claims of disrupting all traditional business models are often overstated relative to current technical and regulatory maturity.",
+  "similarity_backend": "sentence-bert",
+  "semantic_similarity_score": 0.741
+}

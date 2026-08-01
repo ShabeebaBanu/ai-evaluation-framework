@@ -21,15 +21,24 @@ from src.utils.config_loader import Config
 from src.module2.weight_learning import train_weight_model
 from src.module2.difficulty_scoring import train_difficulty_model
 from src.module2.quality_classifier import train_quality_classifier
+from training.reporting import generate_module2_report
 
 
-def _load_features() -> list[dict]:
-    feat_path = Path("data/processed/module1_train_features.json")
+def _load_features(path: str = "data/processed/module1_train_features.json") -> list[dict]:
+    feat_path = Path(path)
     if not feat_path.exists():
         raise FileNotFoundError(
             f"Module 1 features not found at {feat_path}. "
             "Please run training/train_module1.py first."
         )
+    with open(feat_path) as f:
+        return json.load(f)
+
+
+def _load_optional_features(path: str) -> list[dict]:
+    feat_path = Path(path)
+    if not feat_path.exists():
+        return []
     with open(feat_path) as f:
         return json.load(f)
 
@@ -43,22 +52,36 @@ def run(cfg: dict = None):
     logger.info("=" * 60)
 
     features = _load_features()
+    test_features = _load_optional_features("data/processed/module1_test_features.json")
     logger.info(f"Loaded {len(features)} training feature records.")
+    if test_features:
+        logger.info(f"Loaded {len(test_features)} test feature records for reporting.")
 
     targets = [f["target_score"] for f in features]
     quality_labels = [f.get("answer_quality", "BASIC") for f in features]
 
     # --- 2.1 Weight Learning Model ---
     logger.info("Training Model 2.1: Weight Learning Model...")
-    train_weight_model(features, targets, cfg)
+    weight_model, weight_encoder = train_weight_model(features, targets, cfg)
 
     # --- 2.2 Difficulty-Aware Scoring ---
     logger.info("Training Model 2.2: Difficulty-Aware Scoring Model...")
-    train_difficulty_model(features, targets, cfg)
+    difficulty_model, difficulty_encoder = train_difficulty_model(features, targets, cfg)
 
     # --- 2.3 Answer Quality Classifier ---
     logger.info("Training Model 2.3: Answer Quality Classifier...")
-    train_quality_classifier(features, quality_labels, cfg)
+    quality_model, quality_encoder = train_quality_classifier(features, quality_labels, cfg)
+
+    generate_module2_report(
+        train_features=features,
+        test_features=test_features,
+        weight_model=weight_model,
+        weight_encoder=weight_encoder,
+        difficulty_model=difficulty_model,
+        difficulty_encoder=difficulty_encoder,
+        quality_model=quality_model,
+        quality_label_encoder=quality_encoder,
+    )
 
     logger.success("Module 2 training complete.")
 

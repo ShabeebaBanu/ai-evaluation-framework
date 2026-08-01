@@ -1,0 +1,16 @@
+﻿{
+  "record_index": 38,
+  "question_id": "Q34",
+  "question": "Distinguish between synchronous and asynchronous communication tools.",
+  "student_answer": "Meanig synchronous same time.",
+  "contradiction_backend": "nli",
+  "contradiction_check_applied": true,
+  "contradiction_detected": true,
+  "contradiction_source_concept": "asynchronous suits information sharing, cross-time-zone collaboration, and knowledge documentation.",
+  "contradiction_detail": "Contradicts expected concept: asynchronous suits information sharing, cross-time-zone collaboration, and knowledge documentation.",
+  "contradiction_score": 0.9956,
+  "contradiction_status": "MAJOR",
+  "entailment_probability": 0.0002,
+  "neutral_probability": 0.0042,
+  "contradiction_probability": 0.9956
+}

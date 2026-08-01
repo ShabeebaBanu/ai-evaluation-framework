@@ -1,0 +1,14 @@
+﻿{
+  "record_index": 70,
+  "question_id": "Q71",
+  "question": "Evaluate the potential of blockchain technology to disrupt traditional business models.",
+  "concept_coverage_ratio": 1.0,
+  "reasoning_required": true,
+  "reasoning_expected_type": "critical_evaluation",
+  "reasoning_requirement_source": "heuristic",
+  "reasoning_backend": "nli",
+  "reasoning_quality": "GOOD",
+  "reasoning_score": 1.0,
+  "reasoning_connective_count": 1,
+  "reasoning_connective_density": 0.0137
+}

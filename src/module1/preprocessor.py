@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from src.module1.preprocessing.preprocessing import clean_text, tokenize_text
+from src.module1.preprocessing.preprocessing import clean_text as _clean_text
+from src.module1.preprocessing.preprocessing import tokenize_text
 
 
 STOP_WORDS = {
@@ -32,6 +33,11 @@ STOP_WORDS = {
 def get_nlp() -> None:
     """Team-facing placeholder for code that expects an NLP object."""
     return None
+
+
+def clean_text(text: str) -> str:
+    """Legacy text cleaning wrapper used by older module tests."""
+    return _clean_text(text).replace("$", "").strip()
 
 
 def tokenize_and_lemmatize(text: str) -> list[str]:

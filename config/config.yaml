@@ -1,6 +1,8 @@
 dataset:
-  google_sheet_url: "https://docs.google.com/spreadsheets/d/1beUL7PJLcQ0bkc-wmO1vFVdvxJm9DX8S/edit"
-  worksheet_name: "dataset"
+  source: "local" # local | google_sheets
+  local_path: "data/Dataset_Final.xlsx"
+  google_sheet_url: "https://docs.google.com/spreadsheets/d/1ATWA1SkB3Isy3ZNY1VbIoKSbQmFuzP-T/edit"
+  worksheet_name: "Sheet1"
   columns:
     id: "id"
     question_id: "question_id"
@@ -13,7 +15,7 @@ dataset:
     answer_quality: "answer_quality"
     keywords: "keywords"
     scheme: "scheme"
-    evaluation_criteria: "evaluation_criteria"
+    evaluation_criteria: "evaltion_criteria"
     ai_score: "ai_score"
     human_score: "human_score"
     purpose: "purpose"
@@ -50,6 +52,9 @@ training:
   score_max: 5
   test_size: 0.2
   random_state: 42
+
+evaluation:
+  batch_size: 25
 
 logging:
   level: "INFO"

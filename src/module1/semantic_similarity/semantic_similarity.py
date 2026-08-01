@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
@@ -13,6 +14,7 @@ from src.module1.concept_coverage.concept_coverage import (
     infer_model_answers,
 )
 from src.module1.preprocessing.preprocessing import clean_text, preprocess_dataframe
+from src.utils.model_utils import resolve_huggingface_snapshot
 
 
 class SemanticSimilarityEngine:
@@ -69,14 +71,35 @@ class SentenceBertSimilarityEngine:
 
         self.model_name = model_name
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+        cached_path = resolve_huggingface_snapshot(model_name)
+        if cached_path is not None:
+            self.model = SentenceTransformer(str(cached_path), device=self.device)
+            return
         try:
             self.model = SentenceTransformer(
                 model_name,
                 device=self.device,
                 local_files_only=True,
             )
+        except TypeError:
+            self.model = self._load_cached_or_download(SentenceTransformer, model_name)
         except Exception:
             self.model = SentenceTransformer(model_name, device=self.device)
+
+    def _load_cached_or_download(self, model_class, model_name: str):
+        previous_hf_offline = os.environ.get("HF_HUB_OFFLINE")
+        previous_transformers_offline = os.environ.get("TRANSFORMERS_OFFLINE")
+        os.environ.setdefault("HF_HUB_OFFLINE", "1")
+        os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
+        try:
+            model = model_class(model_name, device=self.device)
+        except Exception:
+            _restore_env("HF_HUB_OFFLINE", previous_hf_offline)
+            _restore_env("TRANSFORMERS_OFFLINE", previous_transformers_offline)
+            return model_class(model_name, device=self.device)
+        _restore_env("HF_HUB_OFFLINE", previous_hf_offline)
+        _restore_env("TRANSFORMERS_OFFLINE", previous_transformers_offline)
+        return model
 
     def fit(self, corpus: list[str]) -> None:
         """Sentence-BERT models are pre-trained, so no local fitting is required."""
@@ -104,6 +127,15 @@ def build_similarity_engine(
     if normalized in {"sentence-bert", "sbert"}:
         return SentenceBertSimilarityEngine(corpus)
     raise ValueError("similarity backend must be 'tfidf' or 'sentence-bert'")
+
+
+def _restore_env(key: str, value: str | None) -> None:
+    if value is None:
+        os.environ.pop(key, None)
+    else:
+        os.environ[key] = value
+
+
 
 
 def add_semantic_similarity_columns(

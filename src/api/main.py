@@ -52,8 +52,14 @@ def model_status():
     m1_models = list_models(cfg["models"]["module1"]["save_dir"])
     m2_models = list_models(cfg["models"]["module2"]["save_dir"])
     m3_models = list_models(cfg["models"]["module3"]["save_dir"])
+    required_m1 = {"module1_score_calibrator", "module1_quality_classifier"}
     required_m2 = {"weight_learning_model", "difficulty_scoring_model", "quality_classifier"}
-    all_ready = required_m2.issubset(set(m2_models))
+    required_m3 = {"module3_score_consistency_model", "module3_feedback_category_classifier"}
+    all_ready = (
+        required_m1.issubset(set(m1_models))
+        and required_m2.issubset(set(m2_models))
+        and required_m3.issubset(set(m3_models))
+    )
     return ModelStatusResponse(
         module1_models=m1_models,
         module2_models=m2_models,

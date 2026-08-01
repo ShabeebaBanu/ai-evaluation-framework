@@ -1,0 +1,26 @@
+﻿[
+  {
+    "question_id":"Q71",
+    "concept_id":"Q71_G1",
+    "concept_text":"Blockchain technology is a distributed, immutable ledger technology that records transactions across a network of nodes without a central authority.",
+    "concept_source":"generated",
+    "concept_generator_backend":"flan-t5",
+    "concept_generator_model":"google\/flan-t5-small"
+  },
+  {
+    "question_id":"Q71",
+    "concept_id":"Q71_G2",
+    "concept_text":"ò Disruptive Potential: Enable trustless peer-to-peer transactions, smart contracts, and disintermediation of intermediaries in finance, supply chain, and record-keeping.",
+    "concept_source":"generated",
+    "concept_generator_backend":"flan-t5",
+    "concept_generator_model":"google\/flan-t5-small"
+  },
+  {
+    "question_id":"Q71",
+    "concept_id":"Q71_G3",
+    "concept_text":"ò Current Limitations: Scalability, energy consumption, regulatory uncertainty, and interoperability issues constrain widespread adoption.",
+    "concept_source":"generated",
+    "concept_generator_backend":"flan-t5",
+    "concept_generator_model":"google\/flan-t5-small"
+  }
+]

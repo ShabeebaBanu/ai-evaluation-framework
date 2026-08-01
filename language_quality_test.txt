@@ -1,0 +1,12 @@
+﻿{
+  "student_answer": "The internrt plataform has busnisess problems!!! [[The explanation is unclear.]]",
+  "language_check_backend": "simple",
+  "spelling_error_count": 3,
+  "grammar_error_count": 3,
+  "language_error_count": 6,
+  "language_error_rate": 0.6,
+  "language_quality_score": 0.0,
+  "language_feedback": "",
+  "language_penalty": 0.0,
+  "language_penalty_applied": false
+}

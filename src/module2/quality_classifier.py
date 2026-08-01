@@ -17,6 +17,27 @@ LABEL_ENC_NAME = "quality_label_encoder"
 QUALITY_LABELS = ["NO_RESPONSE", "VERY_LIMITED", "BASIC", "GOOD", "EXCELLENT"]
 
 
+def normalize_quality_label(value: object) -> str:
+    """Map dataset quality descriptions onto the five classifier labels."""
+    text = str(value or "").strip().upper().replace("-", " ")
+    text = " ".join(text.split())
+    if not text:
+        return "BASIC"
+    if "NO UNDERSTANDING" in text or "IRRELEVANT" in text or "NO RESPONSE" in text:
+        return "NO_RESPONSE"
+    if "VERY LIMITED" in text:
+        return "VERY_LIMITED"
+    if "BASIC" in text:
+        return "BASIC"
+    if "EXCELLENT" in text:
+        return "EXCELLENT"
+    if "GOOD" in text or "MODERATE" in text:
+        return "GOOD"
+    if text in QUALITY_LABELS:
+        return text
+    return "BASIC"
+
+
 def build_features(module1_output: dict) -> np.ndarray:
     return np.array([[
         module1_output.get("semantic_similarity_score", 0),
@@ -41,7 +62,7 @@ def train_quality_classifier(
 
     label_enc = LabelEncoder()
     label_enc.fit(QUALITY_LABELS)
-    y = label_enc.transform([q.upper() for q in quality_labels])
+    y = label_enc.transform([normalize_quality_label(q) for q in quality_labels])
     X = np.vstack([build_features(o) for o in module1_outputs])
 
     if model_type == "random_forest":

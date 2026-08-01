@@ -1,0 +1,19 @@
+﻿{
+  "record_index": 4,
+  "question_id": "Q16",
+  "student_answer": "Knowledge workers create and repply acknowleage for organizations and their three key roles are: keeping the organization aup to with date, knowledge serving as internal consultants, and acting as charge agents. Knowledge wokk systens require powerful computing, graphics tools, communication tools, access to external databases, and user - friendly interfaces, but the response lacks an assessement of why these requirements important are ot how KWS supports knowledge creation.",
+  "concept_backend": "nli",
+  "concepts_present": [
+    "KWS Requirements: Substantial computing power for simulation and modelling; advanced graphics for visualisation; communication and document management for collaboration; external database access for current domain knowledge; task-optimised user interfaces."
+  ],
+  "concepts_partial": [
+    "Three Organisational Roles: Keeping the organisation current in their knowledge domain; serving as internal expert consultants; acting as change agents identifying innovation opportunities and leading transformation.",
+    "Critical Evaluation: KWS enable individual knowledge creation but do not inherently facilitate organisation-wide transfer ù without complementary KM systems (ECM, knowledge networks), new knowledge remains siloed; retention risk is significant if key knowledge workers depart."
+  ],
+  "concepts_missing": [
+    "Knowledge Workers Defined: Specialised professionals (researchers, engineers, architects, financial analysts) whose primary output is knowledge creation and application rather than routine information processing.",
+    "Examples: CAD systems (engineering design), 3D printing, VR systems (medical modelling), investment workstations ù demonstrating the domain-specificity of effective KWS."
+  ],
+  "concept_prediction_details": "Knowledge Workers Defined: Specialised professionals (researchers, engineers, architects, financial analysts) whose primary output is knowledge creation and application rather than routine information processing.=missing:0.1113:E0.1113/N0.7615/C0.1272; Three Organisational Roles: Keeping the organisation current in their knowledge domain; serving as internal expert consultants; acting as change agents identifying innovation opportunities and leading transformation.=partial:0.4519:E0.4519/N0.5328/C0.0153; KWS Requirements: Substantial computing power for simulation and modelling; advanced graphics for visualisation; communication and document management for collaboration; external database access for current domain knowledge; task-optimised user interfaces.=covered:0.6572:E0.6572/N0.3354/C0.0074; Examples: CAD systems (engineering design), 3D printing, VR systems (medical modelling), investment workstations ù demonstrating the domain-specificity of effective KWS.=missing:0.0976:E0.0976/N0.6841/C0.2182; Critical Evaluation: KWS enable individual knowledge creation but do not inherently facilitate organisation-wide transfer ù without complementary KM systems (ECM, knowledge networks), new knowledge remains siloed; retention risk is significant if key knowledge workers depart.=partial:0.4655:E0.4655/N0.5138/C0.0207",
+  "concept_coverage_ratio": 0.4
+}

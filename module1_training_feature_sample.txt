@@ -1,0 +1,18 @@
+﻿{
+  "record_index": 4,
+  "median_concept_coverage": 0.5,
+  "row_id": "81",
+  "question_id": "Q7",
+  "difficulty_level": "HARD",
+  "semantic_similarity_score": 0.7757,
+  "concept_coverage_ratio": 0.5,
+  "reasoning_quality": "PARTIAL",
+  "reasoning_score": 0.5,
+  "contradiction_status": "NONE",
+  "contradiction_score": 0.0286,
+  "grammar_score": 1.0,
+  "spelling_score": 1.0,
+  "token_count": 78,
+  "answer_quality": "GOOD",
+  "target_score": 4.0
+}

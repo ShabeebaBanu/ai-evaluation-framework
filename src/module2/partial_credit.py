@@ -29,7 +29,7 @@ def allocate_partial_credit(
     Returns per-criterion marks, normalized_score (0-5), scaled_score (0-total_marks).
     """
     criteria = parse_evaluation_criteria(evaluation_criteria_raw)
-    total_marks = criteria.get("total_marks", 10)
+    total_marks = criteria.get("total_marks", 5)
 
     # Retrieve analysis features
     sem = module1_output.get("semantic_similarity_score", 0)

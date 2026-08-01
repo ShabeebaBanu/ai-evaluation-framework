@@ -1,5 +1,5 @@
 dataset:
-  google_sheet_url: "https://docs.google.com/spreadsheets/d/1beUL7PJLcQ0bkc-wmO1vFVdvxJm9DX8S/edit"
+  google_sheet_url: "https://docs.google.com/spreadsheets/d/1icrKpr5lxaDvUmtK4QrX2fD3ROJ1RxBE/edit"
   worksheet_name: "dataset"
   columns:
     id: "id"

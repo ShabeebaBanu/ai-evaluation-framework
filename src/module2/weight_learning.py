@@ -80,11 +80,31 @@ def train_weight_model(
     X = build_feature_matrix(module1_outputs, encoder)
     y = np.array(targets, dtype=np.float32)
 
+    existing_model = None
+    if model_exists(save_dir, MODEL_NAME):
+        try:
+            existing_model = load_model(save_dir, MODEL_NAME)
+            logger.info("Loaded existing weight model for warm start.")
+        except Exception:
+            existing_model = None
+
     if model_type == "random_forest":
-        model = RandomForestRegressor(n_estimators=100, random_state=42)
+        if existing_model and isinstance(existing_model, RandomForestRegressor):
+            # Warm start — add more trees to existing forest
+            existing_model.n_estimators += 50
+            existing_model.warm_start = True
+            model = existing_model
+        else:
+            model = RandomForestRegressor(
+                n_estimators=100, random_state=42, warm_start=True
+            )
     else:
-        model = XGBRegressor(n_estimators=100, max_depth=4, learning_rate=0.1,
-                             random_state=42, verbosity=0)
+        # XGBoost — retrain with accumulated data each round
+        # This is correct behaviour — XGBoost sees all accumulated data
+        model = XGBRegressor(
+            n_estimators=100, max_depth=4, learning_rate=0.1,
+            random_state=42, verbosity=0
+        )
 
     model.fit(X, y)
 

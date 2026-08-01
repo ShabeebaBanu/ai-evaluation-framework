@@ -29,9 +29,9 @@ SAMPLE_INPUT = {
         "Long-term vs short-term causes. Role of major powers."
     ),
     "evaluation_criteria_raw": (
-        '{"concept_marks_weight":3,"reasoning_marks_weight":2,"explanation_depth_weight":2,'
-        '"organization_weight":1,"relevance_weight":1,"completeness_weight":1,'
-        '"contradiction_penalty":-1,"total_marks":10}'
+        '{"concept_marks_weight":2,"reasoning_marks_weight":1,"explanation_depth_weight":0.5,'
+        '"organization_weight":0.5,"relevance_weight":0.5,"completeness_weight":0.5,'
+        '"contradiction_penalty":-1,"total_marks":5}'
     ),
     "difficulty_level": "HIGH",
     "question_id": "INTEGRATION_TEST_001",

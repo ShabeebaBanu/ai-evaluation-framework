@@ -33,5 +33,5 @@ if __name__ == "__main__":
         "difficulty_level": "MEDIUM",
         "token_count": 85,
     }
-    result = run(sample_m1, '{"total_marks": 10}')
+    result = run(sample_m1, '{"total_marks": 5}')
     print(json.dumps(result, indent=2, default=str))

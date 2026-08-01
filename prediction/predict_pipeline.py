@@ -162,7 +162,7 @@ if __name__ == "__main__":
                 "Calvin cycle fixes CO2. Produces O2 as byproduct. Importance: primary energy "
                 "source, oxygen production, carbon cycle."
             ),
-            evaluation_criteria_raw='{"concept_marks_weight":3,"reasoning_marks_weight":2,"total_marks":10}',
+            evaluation_criteria_raw='{"concept_marks_weight":3,"reasoning_marks_weight":2,"total_marks": 5}',
             difficulty_level="MEDIUM",
             question_id="Q001",
             cfg=cfg,

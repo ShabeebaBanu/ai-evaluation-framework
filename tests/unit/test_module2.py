@@ -26,7 +26,7 @@ SAMPLE_M1 = {
 SAMPLE_WEIGHT = {"weight_predicted_score": 3.0, "learned_feature_weights": {}}
 SAMPLE_DIFF = {"difficulty_adjusted_score": 3.1}
 SAMPLE_QUALITY = {"predicted_quality": "GOOD", "quality_confidence": 0.82}
-SAMPLE_CRITERIA = '{"concept_marks_weight":3,"reasoning_marks_weight":2,"total_marks":10}'
+SAMPLE_CRITERIA = '{"concept_marks_weight":3,"reasoning_marks_weight":2,"total_marks":5}'
 
 
 class TestParseEvaluationCriteria:

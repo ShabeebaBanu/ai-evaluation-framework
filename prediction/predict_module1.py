@@ -51,7 +51,7 @@ if __name__ == "__main__":
             "Produces O2 as byproduct. Importance: primary energy source for ecosystems, "
             "oxygen production, carbon cycle regulation."
         ),
-        "evaluation_criteria": '{"total_marks": 10}',
+        "evaluation_criteria": '{"total_marks": 5}',
         "difficulty_level": "MEDIUM",
     }
     result = run(**sample)

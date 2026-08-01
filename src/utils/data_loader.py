@@ -54,14 +54,14 @@ def get_target_score(row: pd.Series, cfg: dict) -> float:
 def parse_evaluation_criteria(raw: str) -> dict:
     """Parse evaluation_criteria JSON string into a dict."""
     defaults = {
-        "concept_marks_weight": 3,
-        "reasoning_marks_weight": 2,
-        "explanation_depth_weight": 2,
-        "organization_weight": 1,
-        "relevance_weight": 1,
-        "completeness_weight": 1,
+        "concept_marks_weight": 2,
+        "reasoning_marks_weight": 1,
+        "explanation_depth_weight": 0.5,
+        "organization_weight": 0.5,
+        "relevance_weight": 0.5,
+        "completeness_weight": 0.5,
         "contradiction_penalty": -1,
-        "total_marks": 10,
+        "total_marks": 5,
     }
     if not raw or pd.isna(raw):
         return defaults
